@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaForge Studios — 24/7 Slot Booking & POS Systems</title>
+    <meta name="description" content="Custom 24/7 booking websites, UPI slot locking & Counter POS built in 72 hours by Kaushal Kotian. Zero commissions, mobile-first speed.">
+
+    <!-- Open Graph / WhatsApp & Social Link Preview Meta Tags -->
+    <meta property="og:title" content="NovaForge Studios — 24/7 Slot Booking & POS Systems" />
+    <meta property="og:description" content="Custom booking websites, UPI slot locking & Counter POS dashboards built in 72 hours. Zero commissions, zero double-bookings." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://novaforge-site.vercel.app/" />
+    <meta property="og:image" content="https://novaforge-site.vercel.app/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="NovaForge Studios" />
+
+    <!-- Twitter / X Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NovaForge Studios — 24/7 Slot Booking & POS Systems" />
+    <meta name="twitter:description" content="Custom booking websites, UPI slot locking & Counter POS dashboards built in 72 hours. Zero commissions." />
+    <meta name="twitter:image" content="https://novaforge-site.vercel.app/preview.jpg" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Orbitron, Space Grotesk, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        spacebase: '#05060f',
+                        neoncyan: '#00f0ff',
+                        neonpurple: '#8b5cf6',
+                        neonpink: '#ec4899',
+                        neonemerald: '#10b981',
+                        waGreen: '#25D366'
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-base: #05060f;
+            --cyan: #00f0ff;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+            --emerald: #10b981;
+            --wa: #25D366;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05060f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00f0ff, #8b5cf6);
+            border-radius: 4px;
+        }
+
+        /* Frosted Glassmorphism */
+        .glass-nav {
+            background: rgba(5, 6, 15, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.14);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(14, 18, 36, 0.76) 0%, rgba(7, 9, 20, 0.88) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+            transition: left 0.65s ease;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 240, 255, 0.42);
+            box-shadow: 0 18px 40px -14px rgba(0, 240, 255, 0.2), 0 0 20px rgba(139, 92, 246, 0.14);
+        }
+
+        /* Neon Glows */
+        .glow-wa {
+            box-shadow: 0 0 22px rgba(37, 211, 102, 0.36);
+        }
+        .glow-wa:hover {
+            box-shadow: 0 0 32px rgba(37, 211, 102, 0.65);
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.28);
+        }
+        .glow-cyan:hover {
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.55);
+        }
+
+        .text-glow-cyan {
+            text-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating WhatsApp Pulse Ring */
+        @keyframes waPulse {
+            0% { transform: scale(1); opacity: 0.65; }
+            70% { transform: scale(1.42); opacity: 0; }
+            100% { transform: scale(1.42); opacity: 0; }
+        }
+        .wa-pulse-ring::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 2px solid #25D366;
+            animation: waPulse 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            pointer-events: none;
+        }
+
+        /* FAQ Smooth Accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-content {
+            max-height: 260px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+            color: #00f0ff;
+        }
+
+        /* PIN Shake Animation */
+        @keyframes pinShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: pinShake 0.38s ease-in-out;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-neoncyan selection:text-spacebase">
+
+    <!-- Fullscreen Interactive 3D Starfield & Volumetric Nebula Canvas -->
+    <canvas id="starfieldCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- 1. TOP STICKY GLASS NAVBAR -->
+    <header class="sticky top-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neoncyan via-neonpurple to-neonpink p-[1.5px] glow-cyan transition-transform group-hover:scale-105">
+                    <div class="w-full h-full bg-spacebase rounded-[10px] flex items-center justify-center">
+                        <span class="font-orbitron font-black text-base bg-gradient-to-r from-neoncyan to-neonpurple bg-clip-text text-transparent">NF</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-orbitron font-bold text-white tracking-wider text-sm sm:text-base">NOVAFORGE STUDIOS</span>
+                        <span class="hidden sm:inline-block text-[10px] font-space font-semibold px-2 py-0.5 rounded-full bg-neoncyan/15 text-neoncyan border border-neoncyan/35">AGENCY</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-space tracking-widest uppercase">By Kaushal Kotian</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 font-space text-sm font-medium">
+                <a href="#case-studies" class="text-slate-300 hover:text-neoncyan transition-colors">Live Systems</a>
+                <a href="#services" class="text-slate-300 hover:text-neoncyan transition-colors">Services</a>
+                <a href="#pricing" class="text-slate-300 hover:text-neoncyan transition-colors">Pricing</a>
+                <a href="#faq" class="text-slate-300 hover:text-neoncyan transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Right Actions: WARP Toggle + Clean WhatsApp SVG Logo Button -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button id="warpToggleBtn" onclick="starfield.toggleManualWarp()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-slate-900/85 border border-neonpurple/45 text-purple-200 hover:border-neoncyan hover:text-neoncyan transition-all flex items-center gap-1.5 text-xs font-space font-semibold cursor-pointer" title="Toggle 3D Starfield Warp Speed">
+                    <span class="text-neoncyan">✦</span>
+                    <span id="warpLabel">WARP</span>
+                </button>
+
+                <a href="https://wa.me/919591443736?text=Hi%20Kaushal%2C%20I%20visited%20NovaForge%20Studios%20and%20would%20like%20to%20discuss%20a%20booking%20website%20for%20my%20business."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   onmouseenter="starfield.surge()"
+                   aria-label="Chat on WhatsApp"
+                   title="Chat on WhatsApp"
+                   class="w-10 h-10 rounded-xl bg-waGreen/15 border border-waGreen/50 text-waGreen hover:bg-waGreen hover:text-spacebase glow-wa transition-all flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10">
+
+        <!-- 2. HERO SECTION -->
+        <section id="hero" class="pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Column: Agency Pitch & Primary CTAs -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-neoncyan/10 border border-neoncyan/30 text-neoncyan text-[11px] sm:text-xs font-space font-semibold tracking-widest uppercase">
+                        <span class="w-2 h-2 rounded-full bg-neoncyan animate-pulse"></span>
+                        <span>ZERO COMMISSIONS • UPI SLOT LOCKING • MOBILE-FIRST</span>
+                    </div>
+
+                    <h1 class="font-orbitron font-black text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] tracking-tight text-white">
+                        24/7 Slot Booking & <span class="bg-gradient-to-r from-neoncyan via-white to-neonpurple bg-clip-text text-transparent text-glow-cyan">POS Systems</span> Built in 72 Hours.
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-inter leading-relaxed">
+                        Engineered by <span class="text-white font-semibold">Kaushal Kotian</span> — <span class="text-neoncyan font-medium">NovaForge Studios</span> builds custom booking websites with real-time slot locking, instant UPI verification, and live Counter POS dashboards so you never lose a customer or pay third-party commissions.
+                    </p>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/919591443736?text=Hi%20Kaushal%2C%20I%20visited%20NovaForge%20Studios%20and%20would%20like%20a%20free%20demo%20of%20your%2024%2F7%20Booking%20%26%20POS%20System."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           onmouseenter="starfield.surge()"
+                           class="px-7 py-3.5 rounded-xl bg-waGreen text-spacebase font-space font-bold text-sm tracking-wide glow-wa hover:scale-[1.03] transition-all inline-flex items-center gap-2.5">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                            </svg>
+                            <span>Get a Free Demo</span>
+                        </a>
+
+                        <a href="#case-studies"
+                           onmouseenter="starfield.surge()"
+                           class="px-7 py-3.5 rounded-xl bg-white/5 hover:bg-neoncyan/10 border border-white/15 hover:border-neoncyan/60 text-white font-space font-semibold text-sm tracking-wide transition-all inline-flex items-center gap-2">
+                            <span>View Live Systems</span>
+                            <span class="text-neoncyan">↓</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Studio Telemetry Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-2xl p-6 sm:p-7 border border-neoncyan/25">
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                            <div>
+                                <span class="text-[11px] font-space uppercase tracking-widest text-neoncyan block">STUDIO TELEMETRY</span>
+                                <h2 class="font-orbitron font-bold text-base sm:text-lg text-white">LIVE PERFORMANCE</h2>
+                            </div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonemerald/15 border border-neonemerald/40 text-emerald-300 font-space text-[11px] font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-neonemerald animate-pulse"></span>
+                                <span>OPEN FOR CLIENTS</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3.5 mb-6">
+                            <div class="p-4 rounded-xl bg-spacebase/70 border border-white/10">
+                                <span class="font-orbitron font-extrabold text-2xl text-neoncyan block">72 Hrs</span>
+                                <span class="text-xs font-space text-slate-300 mt-1 block">Go-Live Launch</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-spacebase/70 border border-white/10">
+                                <span class="font-orbitron font-extrabold text-2xl text-neonpink block">0%</span>
+                                <span class="text-xs font-space text-slate-300 mt-1 block">Booking Commissions</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-spacebase/70 border border-white/10">
+                                <span class="font-orbitron font-extrabold text-xl text-neonemerald block">Real-Time</span>
+                                <span class="text-xs font-space text-slate-300 mt-1 block">Slot Locking</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-spacebase/70 border border-white/10">
+                                <span class="font-orbitron font-extrabold text-2xl text-neonpurple block">100%</span>
+                                <span class="text-xs font-space text-slate-300 mt-1 block">Mobile-First UI</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="text-[11px] font-space uppercase tracking-widest text-slate-400 block mb-2.5">Engineered For High-Volume Venues</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-neoncyan/10 border border-neoncyan/25 text-neoncyan text-xs font-space font-medium">Gaming Lounges</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-neonpurple/15 border border-neonpurple/30 text-purple-200 text-xs font-space font-medium">Sports Turfs</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-neonpink/10 border border-neonpink/25 text-pink-200 text-xs font-space font-medium">Clinics</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-neonemerald/10 border border-neonemerald/25 text-emerald-200 text-xs font-space font-medium">Salons & Studios</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. DEPLOYED SYSTEMS SHOWCASE -->
+        <section id="case-studies" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-neoncyan font-space text-xs uppercase tracking-widest mb-2">
+                        <span class="w-2 h-2 rounded-full bg-neoncyan"></span>
+                        <span>PROVEN PRODUCTION BUILDS</span>
+                    </div>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white">DEPLOYED <span class="text-neoncyan">SYSTEMS</span></h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterCases('all')" data-filter="all" class="case-filter-btn px-4 py-2 rounded-xl font-space text-xs font-bold uppercase tracking-wider bg-neoncyan text-spacebase transition-all cursor-pointer">
+                        All Systems
+                    </button>
+                    <button onclick="filterCases('booking')" data-filter="booking" class="case-filter-btn px-4 py-2 rounded-xl font-space text-xs font-bold uppercase tracking-wider bg-slate-900/80 text-slate-300 border border-white/10 hover:border-neoncyan transition-all cursor-pointer">
+                        Booking & POS
+                    </button>
+                    <button onclick="filterCases('webapp')" data-filter="webapp" class="case-filter-btn px-4 py-2 rounded-xl font-space text-xs font-bold uppercase tracking-wider bg-slate-900/80 text-slate-300 border border-white/10 hover:border-neoncyan transition-all cursor-pointer">
+                        Web Engineering
+                    </button>
+                </div>
+            </div>
+
+            <div id="caseGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- 4. "WHAT WE BUILD" SERVICE CARDS -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 text-neonpurple font-space text-xs uppercase tracking-widest mb-2">
+                    <span class="w-2 h-2 rounded-full bg-neonpurple"></span>
+                    <span>SERVICES & DELIVERABLES</span>
+                </div>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white">WHAT WE <span class="text-neoncyan">BUILD</span></h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">Turnkey web platforms engineered to eliminate manual registers, prevent double-bookings, and convert mobile visitors into booked slots.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-neoncyan/15 border border-neoncyan/35 flex items-center justify-center text-neoncyan mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-3">24/7 Slot Booking Websites</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">Automated online reservation portals for gaming lounges, sports turfs, clinics, and salons.</p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-7">
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>Real-time slot locking (zero overlaps)</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>Instant WhatsApp & Telegram alerts</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>Mobile-first 3-tap booking flow</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>Priority UPI advance verification</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/919591443736?text=Hi%20Kaushal%2C%20I%20would%20like%20to%20inquire%20about%20a%2024%2F7%20Slot%20Booking%20Website%20for%20my%20business."
+                       target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()"
+                       class="w-full py-3 px-4 rounded-xl bg-waGreen/15 border border-waGreen/50 text-waGreen hover:bg-waGreen hover:text-spacebase font-space text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        <span>Inquire via WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between border-neonpurple/30">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-neonpurple/15 border border-neonpurple/35 flex items-center justify-center text-neonpurple mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-3">Counter POS & Admin Dashboards</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">Front-desk operations built directly into your web platform with zero extra hardware required.</p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-7">
+                            <li class="flex items-start gap-2.5"><span class="text-neonpurple font-bold">✓</span><span>Live station, table & court session timers</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonpurple font-bold">✓</span><span>Snack, beverage & add-on counter billing</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonpurple font-bold">✓</span><span>Daily revenue & booking summary logs</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonpurple font-bold">✓</span><span>PIN-protected owner slot blocking</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/919591443736?text=Hi%20Kaushal%2C%20I%20would%20like%20to%20inquire%20about%20a%20Counter%20POS%20%26%20Admin%20Dashboard."
+                       target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()"
+                       class="w-full py-3 px-4 rounded-xl bg-waGreen/15 border border-waGreen/50 text-waGreen hover:bg-waGreen hover:text-spacebase font-space text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        <span>Inquire via WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-neonemerald/15 border border-neonemerald/35 flex items-center justify-center text-neonemerald mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-3">Custom Business Landing Pages</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">High-converting flagship websites engineered for instant credibility and rapid lead capture.</p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-7">
+                            <li class="flex items-start gap-2.5"><span class="text-neonemerald font-bold">✓</span><span>Ultra-fast glassmorphic or corporate UI</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonemerald font-bold">✓</span><span>Google Maps & location integration</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonemerald font-bold">✓</span><span>1-tap WhatsApp lead capture funnels</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonemerald font-bold">✓</span><span>Rapid 72-hour turnaround delivery</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/919591443736?text=Hi%20Kaushal%2C%20I%20would%20like%20to%20inquire%20about%20a%20Custom%20Business%20Landing%20Page."
+                       target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()"
+                       class="w-full py-3 px-4 rounded-xl bg-waGreen/15 border border-waGreen/50 text-waGreen hover:bg-waGreen hover:text-spacebase font-space text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        <span>Inquire via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 72-HOUR DELIVERY PROCESS STEPPER -->
+        <section id="process" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 text-neonpink font-space text-xs uppercase tracking-widest mb-2">
+                    <span class="w-2 h-2 rounded-full bg-neonpink"></span>
+                    <span>RAPID EXECUTION WORKFLOW</span>
+                </div>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white">72-HOUR <span class="text-neoncyan">DELIVERY PROCESS</span></h2>
+            </div>
+
+            <div class="relative grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="hidden md:block absolute top-11 left-[16%] right-[16%] h-[2px] bg-gradient-to-r from-neoncyan via-neonpurple to-neonpink opacity-40 pointer-events-none"></div>
+
+                <!-- Day 1 -->
+                <div class="glass-card rounded-2xl p-7 text-center relative">
+                    <div class="px-4 h-12 rounded-2xl bg-spacebase border border-neoncyan text-neoncyan font-orbitron font-black text-sm inline-flex items-center justify-center mx-auto mb-5 glow-cyan">
+                        DAY 1
+                    </div>
+                    <h3 class="font-orbitron font-bold text-lg text-white mb-2">Architecture & UI</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">We map your venue's slots, pricing rules, and brand identity into a sleek, mobile-first booking interface.</p>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="glass-card rounded-2xl p-7 text-center relative">
+                    <div class="px-4 h-12 rounded-2xl bg-spacebase border border-neonpurple text-neonpurple font-orbitron font-black text-sm inline-flex items-center justify-center mx-auto mb-5">
+                        DAY 2
+                    </div>
+                    <h3 class="font-orbitron font-bold text-lg text-white mb-2">Booking Engine & Alerts</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Real-time slot locking, PIN-protected Owner Panel, UPI advance flow, and instant Telegram/WhatsApp alerts go live.</p>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="glass-card rounded-2xl p-7 text-center relative">
+                    <div class="px-4 h-12 rounded-2xl bg-spacebase border border-neonpink text-neonpink font-orbitron font-black text-sm inline-flex items-center justify-center mx-auto mb-5">
+                        DAY 3
+                    </div>
+                    <h3 class="font-orbitron font-bold text-lg text-white mb-2">Live Launch & Handover</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Deployed on high-speed global hosting with SSL, custom domain hookup, and a quick walkthrough for your staff.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TRANSPARENT STARTING PLANS (#pricing) -->
+        <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 text-neonemerald font-space text-xs uppercase tracking-widest mb-2">
+                    <span class="w-2 h-2 rounded-full bg-neonemerald"></span>
+                    <span>CLEAR & TRANSPARENT INVESTMENT</span>
+                </div>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white">TRANSPARENT <span class="text-neoncyan">STARTING PLANS</span></h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">No hidden booking commissions. Simple one-time setup paired with optional worry-free monthly care.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <!-- Card 1: Launch Package -->
+                <div class="glass-card rounded-2xl p-7 sm:p-8 border-neoncyan/35 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-[11px] font-space font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-neoncyan/15 text-neoncyan border border-neoncyan/35">
+                                ONE-TIME SETUP
+                            </span>
+                            <span class="text-xs font-space text-slate-400">72-Hour Launch</span>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-2xl text-white mb-3">Launch Package</h3>
+
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span id="priceLaunchLabel" class="text-xs font-space uppercase tracking-widest text-slate-400 block mb-1">Starting at</span>
+                            <div class="flex items-baseline gap-2">
+                                <span id="priceLaunchValue" class="font-orbitron font-black text-4xl sm:text-5xl text-white text-glow-cyan">₹4,999</span>
+                                <span class="text-xs font-space text-slate-400">one-time</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-8">
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>Custom mobile-first booking website</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>Live slot locking (zero double-bookings)</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>PIN-protected Owner Panel</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>UPI advance flow & verification</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>Telegram / WhatsApp instant alerts</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">✓</span><span>Complete 72-hour launch & handover</span></li>
+                        </ul>
+                    </div>
+
+                    <a id="waLaunchCta"
+                       href="#"
+                       target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()"
+                       class="w-full py-3.5 px-5 rounded-xl bg-waGreen text-spacebase font-space font-bold text-sm tracking-wide glow-wa hover:scale-[1.02] transition-all flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        <span>Get Started on WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Card 2: Monthly Care (WaaS) -->
+                <div class="glass-card rounded-2xl p-7 sm:p-8 border-neonpurple/35 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-[11px] font-space font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-neonpurple/15 text-purple-200 border border-neonpurple/40">
+                                RECURRING CARE
+                            </span>
+                            <span class="text-xs font-space text-slate-400">Zero Tech Hassle</span>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-2xl text-white mb-3">Monthly Care (WaaS)</h3>
+
+                        <div class="mb-6 pb-6 border-b border-white/10">
+                            <span class="text-xs font-space uppercase tracking-widest text-slate-400 block mb-1">Managed Hosting & Updates</span>
+                            <div class="flex items-baseline gap-2">
+                                <span id="priceMonthlyValue" class="font-orbitron font-black text-4xl sm:text-5xl text-white">₹999</span>
+                                <span class="text-sm font-space text-purple-300 font-semibold">/ month</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-8">
+                            <li class="flex items-start gap-2.5"><span class="text-neonpurple font-bold">✓</span><span>High-speed cloud hosting & SSL security</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonpurple font-bold">✓</span><span>Database uptime & performance monitoring</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonpurple font-bold">✓</span><span>Instant rate, menu & timing updates via WhatsApp</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonpurple font-bold">✓</span><span>Festive promo banners & seasonal offers</span></li>
+                            <li class="flex items-start gap-2.5"><span class="text-neonpurple font-bold">✓</span><span>Priority founder support whenever you need</span></li>
+                        </ul>
+                    </div>
+
+                    <a id="waMonthlyCta"
+                       href="#"
+                       target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()"
+                       class="w-full py-3.5 px-5 rounded-xl bg-waGreen/15 border border-waGreen/50 text-waGreen hover:bg-waGreen hover:text-spacebase font-space font-bold text-sm tracking-wide transition-all flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        <span>Add Monthly Care</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- POS Bundle Callout Bar -->
+            <div class="max-w-5xl mx-auto mt-6">
+                <div class="glass-card rounded-2xl p-5 sm:px-7 border border-neonemerald/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-center sm:text-left">
+                        <span class="hidden sm:flex w-9 h-9 rounded-xl bg-neonemerald/15 border border-neonemerald/35 text-neonemerald items-center justify-center shrink-0">⚡</span>
+                        <p class="text-sm text-slate-200 font-space">
+                            Need a full <span class="text-white font-semibold">4-Station Counter POS & Inventory Dashboard</span>? Custom bundles starting at <span id="pricePosValue" class="text-neoncyan font-orbitron font-bold">₹6,999</span>.
+                        </p>
+                    </div>
+                    <a id="waPosCta" href="#" target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()"
+                       class="shrink-0 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-waGreen hover:text-spacebase border border-waGreen/50 text-waGreen font-space text-xs font-bold uppercase tracking-wider transition-all inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        <span>Request POS Quote</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. OBJECTION-KILLER FAQ SECTION (#faq) -->
+        <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-white/10 reveal">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 text-neoncyan font-space text-xs uppercase tracking-widest mb-2">
+                    <span class="w-2 h-2 rounded-full bg-neoncyan"></span>
+                    <span>QUICK ANSWERS</span>
+                </div>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white">FREQUENTLY ASKED <span class="text-neoncyan">QUESTIONS</span></h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item glass-card rounded-2xl">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-space font-semibold text-white text-sm sm:text-base">Can I manage walk-ins, slots, and timings from my phone?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-5 sm:px-6">
+                        <p class="pb-5 text-slate-300 text-xs sm:text-sm leading-relaxed border-t border-white/10 pt-4">
+                            Yes. Every booking system includes a PIN-protected Owner Panel designed for mobile phones. You can block walk-in slots, lock maintenance hours, or view today's schedule in seconds right from your browser—no laptop or extra app needed.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item glass-card rounded-2xl">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-space font-semibold text-white text-sm sm:text-base">Are there any hidden commission fees or per-booking charges?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-5 sm:px-6">
+                        <p class="pb-5 text-slate-300 text-xs sm:text-sm leading-relaxed border-t border-white/10 pt-4">
+                            Zero commissions, ever. Unlike aggregator apps that take 10–20% of every booking, 100% of every UPI payment goes straight into your business bank account. You only pay the transparent one-time setup and optional monthly care.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item glass-card rounded-2xl">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-space font-semibold text-white text-sm sm:text-base">How fast can my booking website go live?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-5 sm:px-6">
+                        <p class="pb-5 text-slate-300 text-xs sm:text-sm leading-relaxed border-t border-white/10 pt-4">
+                            Most standard booking websites go live within 72 hours (3 days) from the moment you share your timings, rates, and logo. Full multi-station POS & inventory dashboards typically launch in 4–5 days.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item glass-card rounded-2xl">
+                    <button onclick="toggleFaq(this)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-space font-semibold text-white text-sm sm:text-base">What if I want to update my prices, offers, or menu later?</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-5 sm:px-6">
+                        <p class="pb-5 text-slate-300 text-xs sm:text-sm leading-relaxed border-t border-white/10 pt-4">
+                            With Monthly Care (WaaS), you just send a quick WhatsApp message with your new weekend pricing, festive offer, or snack menu item and it goes live fast—so you never have to touch a line of code.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FINAL WHATSAPP CTA BANNER -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-neoncyan/30 text-center relative overflow-hidden">
+                <div class="max-w-2xl mx-auto space-y-5 relative z-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-waGreen/15 border border-waGreen/40 text-waGreen font-space text-xs font-semibold uppercase tracking-widest">
+                        Direct Founder Access
+                    </span>
+                    <h2 class="font-orbitron font-black text-3xl sm:text-4xl text-white">Ready to automate your bookings?</h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Stop losing customers to missed calls and manual registers. Tap below to message Kaushal directly and see a live booking demo for your business.
+                    </p>
+                    <div class="pt-2">
+                        <a href="https://wa.me/919591443736?text=Hi%20Kaushal%2C%20I%20visited%20NovaForge%20Studios%20and%20would%20like%20to%20discuss%20a%20booking%20website%20for%20my%20business."
+                           target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()"
+                           class="px-8 py-4 rounded-xl bg-waGreen text-spacebase font-space font-bold text-sm sm:text-base tracking-wide glow-wa hover:scale-[1.03] transition-all inline-flex items-center gap-3">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                            </svg>
+                            <span>Chat on WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER (Includes Secret 5-Tap Admin Trigger on Copyright Brand Text) -->
+    <footer class="relative z-10 border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-space text-slate-400">
+            <div class="flex items-center gap-2.5 text-center md:text-left select-none">
+                <span class="w-2 h-2 rounded-full bg-neoncyan"></span>
+                <span id="secretAdminTrigger" class="text-white font-semibold tracking-wide cursor-default">© 2026 NovaForge Studios</span>
+                <span>•</span>
+                <span>Engineered by Kaushal Kotian</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <a href="https://wa.me/919591443736?text=Hi%20Kaushal%2C%20I%20visited%20NovaForge%20Studios%20and%20would%20like%20to%20discuss%20a%20booking%20website%20for%20my%20business."
+                   target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="Chat on WhatsApp"
+                   class="w-9 h-9 rounded-lg bg-waGreen/15 border border-waGreen/40 text-waGreen hover:bg-waGreen hover:text-spacebase transition-all flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.instagram.com/mr_kaushal_kotian?dlrf=MWo0aXdzajZmdXVhbA==" target="_blank" rel="noopener noreferrer" class="hover:text-neonpink transition-colors">Instagram</a>
+                <a href="https://x.com/kaush06060" target="_blank" rel="noopener noreferrer" class="hover:text-neoncyan transition-colors">X (Twitter)</a>
+                <a href="https://novaforge-studio-ten.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-neonpurple transition-colors">Live Arcade Hub ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING BOTTOM-RIGHT WHATSAPP SVG LOGO BUTTON -->
+    <a href="https://wa.me/919591443736?text=Hi%20Kaushal%2C%20I%20visited%20NovaForge%20Studios%20and%20would%20like%20to%20discuss%20a%20booking%20website%20for%20my%20business."
+       target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()"
+       aria-label="Chat on WhatsApp" title="Chat on WhatsApp"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-waGreen text-spacebase flex items-center justify-center glow-wa hover:scale-110 transition-transform wa-pulse-ring">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+    </a>
+
+    <!-- CASE STUDY SPECS MODAL -->
+    <div id="specModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-spacebase/80 backdrop-blur-md">
+        <div class="glass-card rounded-2xl max-w-xl w-full p-6 sm:p-8 border border-neoncyan/45 relative">
+            <button onclick="closeSpecModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition-colors cursor-pointer">✕</button>
+            <div id="modalBadge" class="inline-block text-[11px] font-space font-bold uppercase tracking-widest px-2.5 py-1 rounded-md mb-3"></div>
+            <h3 id="modalTitle" class="font-orbitron font-bold text-2xl text-white mb-2"></h3>
+            <p id="modalSummary" class="text-slate-300 text-sm leading-relaxed mb-5"></p>
+            <div class="mb-6">
+                <span class="text-xs font-space uppercase tracking-wider text-slate-400 block mb-2.5">Architecture & Key Deliverables:</span>
+                <ul id="modalDeliverables" class="space-y-2 text-xs sm:text-sm text-slate-200"></ul>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-white/10">
+                <button onclick="closeSpecModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-space font-semibold uppercase cursor-pointer">Close</button>
+                <div id="modalActionContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIDDEN OWNER ACCESS PIN MODAL (PIN: 002100) -->
+    <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-spacebase/85 backdrop-blur-md">
+        <div id="pinModalBox" class="glass-card rounded-2xl max-w-xs w-full p-6 border border-neonpurple/50 relative text-center">
+            <button onclick="adminPanel.closePinModal()" aria-label="Close PIN modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center cursor-pointer">✕</button>
+            <div class="w-11 h-11 rounded-xl bg-neonpurple/15 border border-neonpurple/40 text-neonpurple flex items-center justify-center mx-auto mb-3">🔒</div>
+            <h3 class="font-orbitron font-bold text-lg text-white">OWNER ACCESS</h3>
+            <p class="text-xs font-space text-slate-400 mt-1 mb-5">Enter 6-digit security PIN</p>
+
+            <!-- 6-Digit Masked Display -->
+            <div id="pinDots" class="flex items-center justify-center gap-2.5 mb-5">
+                <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-white/5 transition-all"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-white/5 transition-all"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-white/5 transition-all"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-white/5 transition-all"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-white/5 transition-all"></span>
+                <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-white/5 transition-all"></span>
+            </div>
+
+            <!-- Numeric Keypad -->
+            <div class="grid grid-cols-3 gap-2.5 font-orbitron font-bold text-base">
+                <button onclick="adminPanel.pressDigit('1')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">1</button>
+                <button onclick="adminPanel.pressDigit('2')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">2</button>
+                <button onclick="adminPanel.pressDigit('3')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">3</button>
+                <button onclick="adminPanel.pressDigit('4')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">4</button>
+                <button onclick="adminPanel.pressDigit('5')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">5</button>
+                <button onclick="adminPanel.pressDigit('6')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">6</button>
+                <button onclick="adminPanel.pressDigit('7')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">7</button>
+                <button onclick="adminPanel.pressDigit('8')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">8</button>
+                <button onclick="adminPanel.pressDigit('9')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">9</button>
+                <button onclick="adminPanel.clearPin()" class="py-3 rounded-xl bg-white/5 hover:bg-neonpink/20 border border-white/10 text-xs font-space text-slate-300 cursor-pointer transition-all">CLR</button>
+                <button onclick="adminPanel.pressDigit('0')" class="py-3 rounded-xl bg-white/5 hover:bg-neoncyan/15 border border-white/10 hover:border-neoncyan/50 text-white cursor-pointer transition-all">0</button>
+                <button onclick="adminPanel.backspacePin()" class="py-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-sm text-slate-300 cursor-pointer transition-all">⌫</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNLOCKED ADMIN DASHBOARD MODAL -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-spacebase/85 backdrop-blur-md">
+        <div class="glass-card rounded-2xl max-w-lg w-full p-6 sm:p-7 border border-neoncyan/50 relative max-h-[92vh] overflow-y-auto">
+            <button onclick="adminPanel.closeDashboard()" aria-label="Close Admin Panel" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center cursor-pointer">✕</button>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonemerald/15 border border-neonemerald/40 text-emerald-300 font-space text-[11px] font-bold uppercase tracking-widest mb-2">
+                <span>●</span><span>OWNER CONTROL PANEL</span>
+            </div>
+            <h3 class="font-orbitron font-bold text-xl text-white mb-1">PRICING & SYNC MANAGER</h3>
+            <p class="text-xs text-slate-400 mb-5">Update your live rates anytime. Export the updated <code class="text-neoncyan">index.html</code> for GitHub/Vercel or connect a Firebase RTDB URL for instant global sync.</p>
+
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-space uppercase tracking-wider text-slate-300 mb-1.5">Launch Package (₹)</label>
+                        <input id="inputLaunchPrice" type="number" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-spacebase/80 border border-white/15 focus:border-neoncyan outline-none text-white font-orbitron text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-space uppercase tracking-wider text-slate-300 mb-1.5">Monthly Care (₹/mo)</label>
+                        <input id="inputMonthlyPrice" type="number" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-spacebase/80 border border-white/15 focus:border-neoncyan outline-none text-white font-orbitron text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-space uppercase tracking-wider text-slate-300 mb-1.5">POS Bundle Starting (₹)</label>
+                        <input id="inputPosPrice" type="number" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-spacebase/80 border border-white/15 focus:border-neoncyan outline-none text-white font-orbitron text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-space uppercase tracking-wider text-slate-300 mb-1.5">Launch Label / Note</label>
+                        <input id="inputLaunchLabel" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-spacebase/80 border border-white/15 focus:border-neoncyan outline-none text-white font-space text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-space uppercase tracking-wider text-slate-300 mb-1.5">Firebase Realtime DB Sync URL (Optional)</label>
+                    <input id="inputFirebaseUrl" type="url" placeholder="https://your-db.firebaseio.com/pricing.json" class="w-full px-3.5 py-2.5 rounded-xl bg-spacebase/80 border border-white/15 focus:border-neonpurple outline-none text-white font-inter text-xs">
+                    <p class="text-[11px] text-slate-400 mt-1">If set, clicking "Save & Apply Now" pushes prices to Firebase so all visitors see updates globally in real time.</p>
+                </div>
+
+                <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+                    <button onclick="adminPanel.saveAndApply()" class="flex-1 py-3 px-4 rounded-xl bg-neoncyan text-spacebase font-orbitron font-bold text-xs uppercase tracking-wider glow-cyan cursor-pointer">
+                        Save & Apply Now
+                    </button>
+                    <button onclick="adminPanel.downloadUpdatedHtml()" class="flex-1 py-3 px-4 rounded-xl bg-neonpurple/20 hover:bg-neonpurple/35 border border-neonpurple/50 text-purple-100 font-space font-bold text-xs uppercase tracking-wider cursor-pointer transition-all">
+                        Download Updated index.html
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <button onclick="adminPanel.resetDefaults()" class="text-xs font-space text-slate-400 hover:text-neonpink underline cursor-pointer">
+                        Reset to Defaults
+                    </button>
+                    <span class="text-[11px] font-space text-slate-500">PIN Lock Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM STATUS TOAST -->
+    <div id="statusToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-3 rounded-xl bg-spacebase/95 border border-neoncyan/50 text-white font-space text-xs sm:text-sm shadow-2xl backdrop-blur-md"></div>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        /* ==========================================================================
+           0. DYNAMIC PRICING CONFIG (Baked on HTML Export)
+           ========================================================================== */
+        // __PRICING_START__
+        const DEFAULT_PRICING = {
+            launchPrice: 4999,
+            monthlyPrice: 999,
+            posPrice: 6999,
+            launchLabel: "Starting at",
+            firebaseUrl: ""
+        };
+        // __PRICING_END__
+
+        const STORAGE_KEY = 'novaforge_agency_pricing_v1';
+        let activePricing = { ...DEFAULT_PRICING };
+
+        function formatINR(num) {
+            const n = Number(num) || 0;
+            return '₹' + n.toLocaleString('en-IN');
+        }
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('statusToast');
+            toast.textContent = msg;
+            toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-xl bg-spacebase/95 border ${isError ? 'border-neonpink/70 text-pink-200' : 'border-neoncyan/60 text-neoncyan'} font-space text-xs sm:text-sm shadow-2xl backdrop-blur-md`;
+            toast.classList.remove('hidden');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function applyPricingToDOM(pricing) {
+            activePricing = { ...DEFAULT_PRICING, ...pricing };
+
+            const launchStr = formatINR(activePricing.launchPrice);
+            const monthlyStr = formatINR(activePricing.monthlyPrice);
+            const posStr = formatINR(activePricing.posPrice);
+
+            document.getElementById('priceLaunchLabel').textContent = activePricing.launchLabel || 'Starting at';
+            document.getElementById('priceLaunchValue').textContent = launchStr;
+            document.getElementById('priceMonthlyValue').textContent = monthlyStr;
+            document.getElementById('pricePosValue').textContent = posStr;
+
+            // Update dynamic WhatsApp CTA messages with current live pricing
+            const launchMsg = encodeURIComponent(`Hi Kaushal, I visited NovaForge Studios and would like to get started with the Launch Package (${activePricing.launchLabel} ${launchStr}).`);
+            const monthlyMsg = encodeURIComponent(`Hi Kaushal, I would like to inquire about the Monthly Care (WaaS) plan (${monthlyStr}/month) for my booking website.`);
+            const posMsg = encodeURIComponent(`Hi Kaushal, I would like a quote for the 4-Station Counter POS & Inventory Dashboard bundle (starting at ${posStr}).`);
+
+            document.getElementById('waLaunchCta').href = `https://wa.me/919591443736?text=${launchMsg}`;
+            document.getElementById('waMonthlyCta').href = `https://wa.me/919591443736?text=${monthlyMsg}`;
+            document.getElementById('waPosCta').href = `https://wa.me/919591443736?text=${posMsg}`;
+        }
+
+        async function loadInitialPricing() {
+            // 1. Load local overrides if present
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    applyPricingToDOM(JSON.parse(saved));
+                } else {
+                    applyPricingToDOM(DEFAULT_PRICING);
+                }
+            } catch (e) {
+                applyPricingToDOM(DEFAULT_PRICING);
+            }
+
+            // 2. Auto-fetch from Firebase Realtime DB if URL is configured
+            const fbUrl = activePricing.firebaseUrl || DEFAULT_PRICING.firebaseUrl;
+            if (fbUrl && fbUrl.startsWith('https://')) {
+                try {
+                    const res = await fetch(fbUrl);
+                    if (res.ok) {
+                        const remote = await res.json();
+                        if (remote && typeof remote === 'object') {
+                            applyPricingToDOM({ ...activePricing, ...remote, firebaseUrl: fbUrl });
+                        }
+                    }
+                } catch (err) {
+                    // Fail silently if offline
+                }
+            }
+        }
+
+        /* ==========================================================================
+           1. INTERACTIVE 3D STARFIELD & COSMIC NEBULA ENGINE
+           ========================================================================== */
+        const starfield = {
+            canvas: document.getElementById('starfieldCanvas'),
+            ctx: null,
+            stars: [],
+            nebulae: [],
+            numStars: 280,
+            baseSpeed: 2.0,
+            warpSpeed: 18.0,
+            currentSpeed: 2.0,
+            manualWarp: false,
+            surgeFrames: 0,
+            centerX: 0,
+            centerY: 0,
+            targetOffsetX: 0,
+            targetOffsetY: 0,
+            offsetX: 0,
+            offsetY: 0,
+            colors: ['#00f0ff', '#8b5cf6', '#ec4899', '#10b981', '#ffffff'],
+
+            init() {
+                this.ctx = this.canvas.getContext('2d');
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+
+                window.addEventListener('mousemove', (e) => {
+                    this.targetOffsetX = ((e.clientX / window.innerWidth) - 0.5) * 130;
+                    this.targetOffsetY = ((e.clientY / window.innerHeight) - 0.5) * 130;
+                });
+
+                window.addEventListener('touchmove', (e) => {
+                    if (e.touches.length > 0) {
+                        this.targetOffsetX = ((e.touches[0].clientX / window.innerWidth) - 0.5) * 100;
+                        this.targetOffsetY = ((e.touches[0].clientY / window.innerHeight) - 0.5) * 100;
+                    }
+                }, { passive: true });
+
+                this.stars = [];
+                for (let i = 0; i < this.numStars; i++) {
+                    this.stars.push(this.createStar(true));
+                }
+
+                this.nebulae = [
+                    { x: 0.2, y: 0.25, r: 420, color: 'rgba(0, 240, 255, 0.075)', vx: 0.00016, vy: 0.00011, phase: 0 },
+                    { x: 0.8, y: 0.32, r: 470, color: 'rgba(139, 92, 246, 0.085)', vx: -0.00014, vy: 0.00015, phase: 2.0 },
+                    { x: 0.32, y: 0.78, r: 440, color: 'rgba(236, 72, 153, 0.065)', vx: 0.00013, vy: -0.00014, phase: 4.1 },
+                    { x: 0.75, y: 0.76, r: 390, color: 'rgba(16, 185, 129, 0.055)', vx: -0.00011, vy: -0.0001, phase: 1.2 }
+                ];
+
+                this.animate();
+            },
+
+            createStar(randomZ = false) {
+                const spread = 1600;
+                return {
+                    x: (Math.random() - 0.5) * spread * 2,
+                    y: (Math.random() - 0.5) * spread * 2,
+                    z: randomZ ? Math.random() * 1400 + 50 : 1400,
+                    pz: 1400,
+                    color: this.colors[Math.floor(Math.random() * this.colors.length)],
+                    size: Math.random() * 1.7 + 0.6
+                };
+            },
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+                this.centerX = this.canvas.width / 2;
+                this.centerY = this.canvas.height / 2;
+            },
+
+            toggleManualWarp() {
+                this.manualWarp = !this.manualWarp;
+                const btn = document.getElementById('warpToggleBtn');
+                const label = document.getElementById('warpLabel');
+                if (this.manualWarp) {
+                    btn.classList.add('border-neoncyan', 'text-neoncyan', 'bg-neoncyan/15');
+                    label.textContent = 'WARP: ON';
+                } else {
+                    btn.classList.remove('border-neoncyan', 'text-neoncyan', 'bg-neoncyan/15');
+                    label.textContent = 'WARP';
+                }
+            },
+
+            surge() {
+                this.surgeFrames = 26;
+            },
+
+            animate() {
+                const ctx = this.ctx;
+                const W = this.canvas.width;
+                const H = this.canvas.height;
+
+                if (this.surgeFrames > 0) this.surgeFrames--;
+                const hyper = this.manualWarp || this.surgeFrames > 0;
+                const targetSpeed = hyper ? this.warpSpeed : this.baseSpeed;
+                this.currentSpeed += (targetSpeed - this.currentSpeed) * 0.07;
+
+                this.offsetX += (this.targetOffsetX - this.offsetX) * 0.05;
+                this.offsetY += (this.targetOffsetY - this.offsetY) * 0.05;
+                const cx = this.centerX + this.offsetX;
+                const cy = this.centerY + this.offsetY;
+
+                ctx.fillStyle = hyper ? 'rgba(5, 6, 15, 0.36)' : 'rgba(5, 6, 15, 0.65)';
+                ctx.fillRect(0, 0, W, H);
+
+                for (let i = 0; i < this.nebulae.length; i++) {
+                    const n = this.nebulae[i];
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    n.phase += 0.014;
+                    if (n.x < 0.1 || n.x > 0.9) n.vx *= -1;
+                    if (n.y < 0.1 || n.y > 0.9) n.vy *= -1;
+
+                    const nx = n.x * W - this.offsetX * 0.35;
+                    const ny = n.y * H - this.offsetY * 0.35;
+                    const r = n.r + Math.sin(n.phase) * 40;
+                    const grad = ctx.createRadialGradient(nx, ny, 10, nx, ny, r);
+                    grad.addColorStop(0, n.color);
+                    grad.addColorStop(1, 'rgba(5, 6, 15, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(nx, ny, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                const fov = 360;
+                for (let i = 0; i < this.stars.length; i++) {
+                    const s = this.stars[i];
+                    s.pz = s.z;
+                    s.z -= this.currentSpeed;
+
+                    if (s.z <= 8) {
+                        const reset = this.createStar(false);
+                        s.x = reset.x; s.y = reset.y; s.z = reset.z; s.pz = reset.z;
+                        continue;
+                    }
+
+                    const scale = fov / s.z;
+                    const sx = cx + s.x * scale;
+                    const sy = cy + s.y * scale;
+                    const pScale = fov / (s.pz + this.currentSpeed * 1.45);
+                    const px = cx + s.x * pScale;
+                    const py = cy + s.y * pScale;
+
+                    if (sx < -50 || sx > W + 50 || sy < -50 || sy > H + 50) continue;
+
+                    const alpha = Math.min(1, (1400 - s.z) / 900);
+                    const radius = Math.max(0.6, s.size * scale * 0.45);
+
+                    ctx.beginPath();
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(sx, sy);
+                    ctx.strokeStyle = s.color;
+                    ctx.globalAlpha = alpha * (hyper ? 0.85 : 0.42);
+                    ctx.lineWidth = Math.min(3.0, radius);
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, Math.min(3.2, radius), 0, Math.PI * 2);
+                    ctx.fillStyle = s.color;
+                    ctx.globalAlpha = alpha;
+                    ctx.fill();
+                }
+
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(() => this.animate());
+            }
+        };
+
+        /* ==========================================================================
+           2. DEPLOYED SYSTEMS CASE STUDIES
+           ========================================================================== */
+        const WA_SVG_SMALL = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.89 7.01c0 5.46-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>`;
+
+        const caseStudies = [
+            {
+                id: 'respawnx',
+                title: 'RespawnX PS5 Gaming Lounge',
+                category: 'booking',
+                badge: 'LIVE CLIENT',
+                badgeClass: 'bg-neonemerald/15 text-emerald-300 border-neonemerald/40',
+                tags: ['4-Station Slot Lock', 'Counter POS', 'Rolling 10-Day Cal', 'Telegram Alerts'],
+                summary: 'Full-stack real-time slot booking & front-desk POS platform engineered for a multi-station PS5 gaming lounge.',
+                deliverables: [
+                    '4-station real-time slot locking with zero double-bookings',
+                    'Rolling 10-day interactive availability calendar',
+                    'Priority UPI vs. Standard Hold reservation logic',
+                    'Instant Telegram bot alerts for every new booking',
+                    'Live Counter POS & Snack Inventory billing dashboard'
+                ],
+                liveUrl: 'https://respawnx.site',
+                actionType: 'external',
+                actionLabel: 'Launch Live Site ↗'
+            },
+            {
+                id: 'bookflow',
+                title: 'BookFlow White-Label Engine',
+                category: 'booking',
+                badge: 'TURNKEY SYSTEM',
+                badgeClass: 'bg-neoncyan/15 text-neoncyan border-neoncyan/40',
+                tags: ['Turfs & Clinics', 'PIN Owner Panel', 'Zero Monthly DB Fees'],
+                summary: 'Turnkey booking system adaptable to sports turfs, gaming lounges, salons, and clinics with zero monthly database fees.',
+                deliverables: [
+                    'PIN-protected Owner Panel for instant manual slot blocking',
+                    'Zero monthly database fees on serverless architecture',
+                    'Automated WhatsApp & Telegram instant owner notifications',
+                    'Mobile-first 3-tap booking experience for walk-in & online clients',
+                    'Custom brand colors, pricing rules, and slot durations in 72 hours'
+                ],
+                liveUrl: 'https://wa.me/919591443736?text=Hi%20Kaushal%2C%20I%20would%20like%20to%20request%20a%20live%20demo%20of%20the%20BookFlow%20White-Label%20Booking%20Engine.',
+                actionType: 'whatsapp',
+                actionLabel: 'Request Demo'
+            },
+            {
+                id: 'arcade-hub',
+                title: 'NovaForge 9-Game Arcade Hub',
+                category: 'webapp',
+                badge: 'ENGINEERING PROOF',
+                badgeClass: 'bg-neonpurple/15 text-purple-200 border-neonpurple/40',
+                tags: ['60FPS HTML5/3D', 'Zero-Dependency', 'Custom UI/UX'],
+                summary: 'Flagship interactive web engineering proof-of-work demonstrating custom 60FPS engines, fluid animations, and mobile-first speed.',
+                deliverables: [
+                    '9 custom-engineered 60FPS HTML5 Canvas & 3D web engines',
+                    'Zero-dependency architecture for instant global load times',
+                    'Responsive touch, keyboard, and mouse interaction layers',
+                    'Custom glassmorphic UI/UX & real-time state persistence'
+                ],
+                liveUrl: 'https://novaforge-studio-ten.vercel.app/',
+                actionType: 'external',
+                actionLabel: 'Launch Portal ↗'
+            }
+        ];
+
+        function renderCaseStudies(filter = 'all') {
+            const grid = document.getElementById('caseGrid');
+            const items = filter === 'all' ? caseStudies : caseStudies.filter(c => c.category === filter);
+
+            grid.innerHTML = items.map(c => {
+                const actionHtml = c.actionType === 'whatsapp'
+                    ? `<a href="${c.liveUrl}" target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()" class="inline-flex items-center gap-1.5 text-xs font-space font-bold text-waGreen hover:underline">${WA_SVG_SMALL}<span>${c.actionLabel}</span></a>`
+                    : `<a href="${c.liveUrl}" target="_blank" rel="noopener noreferrer" onmouseenter="starfield.surge()" class="text-xs font-space font-bold text-neoncyan hover:underline">${c.actionLabel}</a>`;
+
+                return `
+                <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-[10px] font-space font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border ${c.badgeClass}">
+                                ${c.badge}
+                            </span>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-white group-hover:text-neoncyan transition-colors mb-2.5">${c.title}</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">${c.summary}</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${c.tags.map(t => `<span class="text-[11px] font-space px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-300">${t}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <button onclick="openSpecModal('${c.id}')" class="text-xs font-orbitron font-bold text-white hover:text-neoncyan uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
+                            <span>Inspect Specs</span>
+                            <span class="text-neoncyan">→</span>
+                        </button>
+                        ${actionHtml}
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function filterCases(cat) {
+            document.querySelectorAll('.case-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === cat) {
+                    btn.className = 'case-filter-btn px-4 py-2 rounded-xl font-space text-xs font-bold uppercase tracking-wider bg-neoncyan text-spacebase transition-all cursor-pointer';
+                } else {
+                    btn.className = 'case-filter-btn px-4 py-2 rounded-xl font-space text-xs font-bold uppercase tracking-wider bg-slate-900/80 text-slate-300 border border-white/10 hover:border-neoncyan transition-all cursor-pointer';
+                }
+            });
+            renderCaseStudies(cat);
+        }
+
+        function openSpecModal(id) {
+            const item = caseStudies.find(c => c.id === id);
+            if (!item) return;
+
+            starfield.surge();
+            const badge = document.getElementById('modalBadge');
+            badge.textContent = item.badge;
+            badge.className = `inline-block text-[11px] font-space font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border mb-3 ${item.badgeClass}`;
+
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalSummary').textContent = item.summary;
+            document.getElementById('modalDeliverables').innerHTML = item.deliverables
+                .map(d => `<li class="flex items-start gap-2.5"><span class="text-neoncyan font-bold">▹</span><span>${d}</span></li>`)
+                .join('');
+
+            const actionContainer = document.getElementById('modalActionContainer');
+            if (item.actionType === 'whatsapp') {
+                actionContainer.innerHTML = `<a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-waGreen text-spacebase font-space font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 glow-wa">${WA_SVG_SMALL}<span>Request Demo on WhatsApp</span></a>`;
+            } else {
+                actionContainer.innerHTML = `<a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-neoncyan to-neonpurple text-spacebase font-orbitron font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 glow-cyan"><span>${item.actionLabel}</span></a>`;
+            }
+
+            const modal = document.getElementById('specModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSpecModal() {
+            const modal = document.getElementById('specModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ==========================================================================
+           3. FAQ ACCORDION
+           ========================================================================== */
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        /* ==========================================================================
+           4. HIDDEN ADMIN PANEL (Secret 5-Tap Trigger, PIN: 002100)
+           ========================================================================== */
+        const adminPanel = {
+            SECRET_PIN: '002100',
+            enteredPin: '',
+            tapCount: 0,
+            tapTimer: null,
+
+            initSecretTrigger() {
+                const trigger = document.getElementById('secretAdminTrigger');
+                trigger.addEventListener('click', () => {
+                    this.tapCount++;
+                    clearTimeout(this.tapTimer);
+                    if (this.tapCount >= 5) {
+                        this.tapCount = 0;
+                        this.openPinModal();
+                    } else {
+                        this.tapTimer = setTimeout(() => { this.tapCount = 0; }, 2500);
+                    }
+                });
+
+                // Keyboard support when PIN modal is open
+                window.addEventListener('keydown', (e) => {
+                    const pinModal = document.getElementById('pinModal');
+                    if (!pinModal.classList.contains('hidden')) {
+                        if (e.key >= '0' && e.key <= '9') {
+                            this.pressDigit(e.key);
+                        } else if (e.key === 'Backspace') {
+                            this.backspacePin();
+                        } else if (e.key === 'Escape') {
+                            this.closePinModal();
+                        }
+                    } else if (e.key === 'Escape') {
+                        closeSpecModal();
+                        this.closeDashboard();
+                    }
+                });
+            },
+
+            openPinModal() {
+                starfield.surge();
+                this.enteredPin = '';
+                this.renderPinDots();
+                const modal = document.getElementById('pinModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            },
+
+            closePinModal() {
+                const modal = document.getElementById('pinModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            },
+
+            pressDigit(d) {
+                if (this.enteredPin.length >= 6) return;
+                this.enteredPin += d;
+                this.renderPinDots();
+
+                if (this.enteredPin.length === 6) {
+                    if (this.enteredPin === this.SECRET_PIN) {
+                        setTimeout(() => {
+                            this.closePinModal();
+                            this.openDashboard();
+                        }, 160);
+                    } else {
+                        const box = document.getElementById('pinModalBox');
+                        box.classList.remove('animate-shake');
+                        void box.offsetWidth;
+                        box.classList.add('animate-shake');
+                        this.renderPinDots(true);
+                        setTimeout(() => {
+                            this.enteredPin = '';
+                            this.renderPinDots();
+                        }, 420);
+                    }
+                }
+            },
+
+            backspacePin() {
+                this.enteredPin = this.enteredPin.slice(0, -1);
+                this.renderPinDots();
+            },
+
+            clearPin() {
+                this.enteredPin = '';
+                this.renderPinDots();
+            },
+
+            renderPinDots(isError = false) {
+                const dots = document.getElementById('pinDots').children;
+                for (let i = 0; i < 6; i++) {
+                    if (isError) {
+                        dots[i].className = 'w-3.5 h-3.5 rounded-full border border-neonpink bg-neonpink shadow-[0_0_10px_#ec4899] transition-all';
+                    } else if (i < this.enteredPin.length) {
+                        dots[i].className = 'w-3.5 h-3.5 rounded-full border border-neoncyan bg-neoncyan shadow-[0_0_10px_#00f0ff] transition-all';
+                    } else {
+                        dots[i].className = 'w-3.5 h-3.5 rounded-full border border-white/30 bg-white/5 transition-all';
+                    }
+                }
+            },
+
+            openDashboard() {
+                starfield.surge();
+                document.getElementById('inputLaunchPrice').value = activePricing.launchPrice;
+                document.getElementById('inputMonthlyPrice').value = activePricing.monthlyPrice;
+                document.getElementById('inputPosPrice').value = activePricing.posPrice;
+                document.getElementById('inputLaunchLabel').value = activePricing.launchLabel;
+                document.getElementById('inputFirebaseUrl').value = activePricing.firebaseUrl || '';
+
+                const modal = document.getElementById('adminModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            },
+
+            closeDashboard() {
+                const modal = document.getElementById('adminModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            },
+
+            readFormValues() {
+                return {
+                    launchPrice: Math.max(0, parseInt(document.getElementById('inputLaunchPrice').value, 10) || 0),
+                    monthlyPrice: Math.max(0, parseInt(document.getElementById('inputMonthlyPrice').value, 10) || 0),
+                    posPrice: Math.max(0, parseInt(document.getElementById('inputPosPrice').value, 10) || 0),
+                    launchLabel: document.getElementById('inputLaunchLabel').value.trim() || 'Starting at',
+                    firebaseUrl: document.getElementById('inputFirebaseUrl').value.trim()
+                };
+            },
+
+            async saveAndApply() {
+                const updated = this.readFormValues();
+                applyPricingToDOM(updated);
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+                } catch (e) {}
+
+                if (updated.firebaseUrl && updated.firebaseUrl.startsWith('https://')) {
+                    try {
+                        const res = await fetch(updated.firebaseUrl, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                launchPrice: updated.launchPrice,
+                                monthlyPrice: updated.monthlyPrice,
+                                posPrice: updated.posPrice,
+                                launchLabel: updated.launchLabel
+                            })
+                        });
+                        if (res.ok) {
+                            showToast('✓ Prices saved locally & synced to Firebase!');
+                            return;
+                        } else {
+                            showToast('Saved locally. Firebase sync returned an error.', true);
+                            return;
+                        }
+                    } catch (err) {
+                        showToast('Saved locally. Could not reach Firebase URL.', true);
+                        return;
+                    }
+                }
+
+                showToast('✓ Prices updated & saved locally!');
+            },
+
+            downloadUpdatedHtml() {
+                const updated = this.readFormValues();
+                applyPricingToDOM(updated);
+
+                // Serialize full current document and bake updated DEFAULT_PRICING cleanly
+                let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const replacementBlock = `// __PRICING_START__\n        const DEFAULT_PRICING = ${JSON.stringify(updated, null, 12).replace(/}$/, '        }')};\n        // __PRICING_END__`;
+                html = html.replace(/\/\/ __PRICING_START__[\s\S]*?\/\/ __PRICING_END__/, replacementBlock);
+
+                // Ensure modals are closed in the exported HTML snapshot
+                html = html.replace(/id="adminModal" class="([^"]*?)flex([^"]*?)"/, 'id="adminModal" class="$1hidden$2"');
+                html = html.replace(/id="pinModal" class="([^"]*?)flex([^"]*?)"/, 'id="pinModal" class="$1hidden$2"');
+
+                const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast('✓ Updated index.html downloaded — ready for GitHub/Vercel!');
+            },
+
+            resetDefaults() {
+                localStorage.removeItem(STORAGE_KEY);
+                applyPricingToDOM(DEFAULT_PRICING);
+                this.openDashboard();
+                showToast('↺ Pricing reset to default values.');
+            }
+        };
+
+        // Backdrop close listeners
+        ['specModal', 'pinModal', 'adminModal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) {
+                    if (id === 'specModal') closeSpecModal();
+                    if (id === 'pinModal') adminPanel.closePinModal();
+                    if (id === 'adminModal') adminPanel.closeDashboard();
+                }
+            });
+        });
+
+        /* ==========================================================================
+           5. SCROLL REVEAL & BOOTSTRAP
+           ========================================================================== */
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        window.onload = function () {
+            starfield.init();
+            loadInitialPricing();
+            renderCaseStudies('all');
+            adminPanel.initSecretTrigger();
+            initScrollReveal();
+        };
+    </script>
+</body>
+</html>
